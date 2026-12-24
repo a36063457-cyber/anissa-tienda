@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANISSA | Moda con personalidad</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #24221f;
+      background: #faf8f4;
+    }
+
+    header {
+      background: #fff;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee9e1;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      letter-spacing: 5px;
+    }
+
+    nav { display: flex; gap: 25px; }
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .cart-button {
+      border: 1px solid #292722;
+      background: transparent;
+      padding: 11px 16px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.03)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600")
+        center/cover;
+      color: white;
+    }
+
+    .hero-content { max-width: 520px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 7vw, 76px);
+      font-weight: normal;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    .hero p { line-height: 1.8; margin-bottom: 28px; }
+
+    .button {
+      display: inline-block;
+      background: #fff;
+      color: #24221f;
+      padding: 15px 25px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    section { padding: 75px 7%; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      background: transparent;
+      border: 1px solid #d8d1c7;
+      padding: 10px 17px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: #292722;
+      color: white;
+    }
+
+    .search {
+      display: block;
+      width: min(100%, 360px);
+      margin: 0 auto 35px;
+      padding: 13px;
+      border: 1px solid #ded8ce;
+      background: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product { background: white; padding-bottom: 20px; }
+
+    .product img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info { padding: 18px 17px 0; }
+    .product-info h3 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .price { font-weight: bold; margin-bottom: 15px; }
+
+    .add {
+      width: 100%;
+      padding: 12px;
+      background: #292722;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .about {
+      background: #eee8df;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 650px;
+      margin: 18px auto 0;
+      line-height: 1.9;
+      color: #625e57;
+    }
+
+    footer {
+      background: #24221f;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    footer p { margin-top: 12px; color: #ccc; font-size: 12px; }
+
+    .notice {
+      font-size: 11px;
+      color: #777;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 750px) {
+      header { padding: 17px 5%; flex-wrap: wrap; gap: 15px; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 17px; }
+      .logo { font-size: 25px; }
+      .hero { min-height: 440px; padding: 55px 7%; }
+      section { padding: 55px 5%; }
+      .products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product img { height: 230px; }
+      .product-info { padding: 13px 10px 0; }
+      .product-info h3 { font-size: 17px; }
+    }
+
+    @media (max-width: 420px) {
+      .products { grid-template-columns: 1fr; }
+      .product img { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ANISSA</div>
+    <nav>
+      <a href="#inicio">INICIO</a>
+      <a href="#coleccion">COLECCIÓN</a>
+      <a href="#nosotros">NOSOTROS</a>
+    </nav>
+    <button class="cart-button" onclick="showCart()">
+      Bolsa (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="eyebrow">Nueva colección</div>
+        <h1>Tu estilo.<br>Tu esencia.</h1>
+        <p>Descubre una selección de moda pensada para expresar tu personalidad cada día.</p>
+        <a class="button" href="#coleccion">DESCUBRIR COLECCIÓN</a>
+      </div>
+    </section>
+
+    <section id="coleccion">
+      <div class="section-heading">
+        <h2>Nuestra colección</h2>
+        <p>Encuentra tu próximo estilo favorito.</p>
+      </div>
+
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Buscar prendas..."
+        oninput="renderProducts()"
+      >
+
+      <div class="filters">
+        <button class="filter active" onclick="setCategory('Todo',this)">Todo</button>
+        <button class="filter" onclick="setCategory('Ropa',this)">Ropa</button>
+        <button class="filter" onclick="setCategory('Bolsos',this)">Bolsos</button>
+        <button class="filter" onclick="setCategory('Accesorios',this)">Accesorios</button>
+      </div>
+
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="about" id="nosotros">
+      <div class="section-heading">
+        <h2>El estilo eres tú</h2>
+      </div>
+      <p>
+        ANISSA es un concepto de tienda de moda donde la sencillez,
+        la elegancia y la personalidad se encuentran.
+        Descubre una forma de expresar quién eres a través de tu estilo.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">ANISSA</div>
+    <p>Moda con personalidad.</p>
+    <p>Proyecto conceptual de diseño realizado por NEXO WEB.</p>
+  </footer>
+
+  <div class="notice">
+    Web de demostración. Productos, imágenes y textos ilustrativos.
+    No es una página oficial ni está autorizada por el negocio.
+  </div>
+
+  <script>
+    const products = [
+      {
+        name: "Look urbano",
+        category: "Ropa",
+        price: 39.90,
+        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700"
+      },
+      {
+        name: "Estilo natural",
+        category: "Ropa",
+        price: 45.90,
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+      },
+      {
+        name: "Bolso clásico",
+        category: "Bolsos",
+        price: 32.90,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+      },
+      {
+        name: "Complemento elegante",
+        category: "Accesorios",
+        price: 19.90,
+        image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
+      },
+      {
+        name: "Moda casual",
+        category: "Ropa",
+        price: 35.90,
+        image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"
+      },
+      {
+        name: "Bolso de temporada",
+        category: "Bolsos",
+        price: 29.90,
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700"
+      }
+    ];
+
+    let category = "Todo";
+    let cart = [];
+
+    function renderProducts() {
+      const search = document.getElementById("search").value.toLowerCase();
+
+      const filtered = products.filter(product => {
+        const matchesCategory =
+          category === "Todo" || product.category === category;
+        const matchesSearch =
+          product.name.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      document.getElementById("products").innerHTML =
+        filtered.map(product => {
+          const index = products.indexOf(product);
+
+          return `
+            <article class="product">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.category}</p>
+                <div class="price">${product.price.toFixed(2)} €</div>
+                <button class="add" onclick="addToCart(${index})">
+                  AÑADIR A LA BOLSA
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+      if (filtered.length === 0) {
+        document.getElementById("products").innerHTML =
+          "<p>No encontramos productos.</p>";
+      }
+    }
+
+    function setCategory(value, button) {
+      category = value;
+      document.querySelectorAll(".filter").forEach(item =>
+        item.classList.remove("active")
+      );
+      button.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(index) {
+      cart.push(products[index]);
+      document.getElementById("cart-count").textContent = cart.length;
+    }
+
+    function showCart() {
+      if (cart.length === 0) {
+        alert("Tu bolsa está vacía.");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const names = cart.map(item => item.name).join("\n");
+
+      alert(
+        "TU BOLSA\n\n" + names +
+        "\n\nTotal de demostración: " + total.toFixed(2) + " €"
+      );
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
