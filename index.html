@@ -2,407 +2,292 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANISSA | Moda con personalidad</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para Martina</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #24221f;
-      background: #faf8f4;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    header {
-      background: #fff;
-      padding: 22px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #eee9e1;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #fff;
+    background:
+        radial-gradient(circle at 20% 20%, #614b91 0, transparent 30%),
+        radial-gradient(circle at 80% 70%, #763e70 0, transparent 35%),
+        linear-gradient(145deg, #100e2d, #29204b, #17132f);
+    overflow-x: hidden;
+}
 
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 30px;
-      letter-spacing: 5px;
-    }
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
 
-    nav { display: flex; gap: 25px; }
-    nav a {
-      color: #333;
-      text-decoration: none;
-      font-size: 13px;
-    }
+.star {
+    position: absolute;
+    color: #ffe8a6;
+    animation: twinkle 2s infinite alternate;
+}
 
-    .cart-button {
-      border: 1px solid #292722;
-      background: transparent;
-      padding: 11px 16px;
-      cursor: pointer;
-    }
+@keyframes twinkle {
+    from { opacity: .25; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
 
-    .hero {
-      min-height: 520px;
-      padding: 80px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.03)),
-        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600")
-        center/cover;
-      color: white;
-    }
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: auto;
+    padding: 55px 22px 70px;
+    text-align: center;
+}
 
-    .hero-content { max-width: 520px; }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      margin-bottom: 20px;
-    }
+.moon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px #ffe7a0);
+}
 
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(45px, 7vw, 76px);
-      font-weight: normal;
-      line-height: 1.05;
-      margin-bottom: 22px;
-    }
+.small-title {
+    color: #f5dca5;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
 
-    .hero p { line-height: 1.8; margin-bottom: 28px; }
+h1 {
+    font-size: clamp(42px, 9vw, 72px);
+    color: #ffe6ae;
+    text-shadow: 0 0 25px #e9b9a7;
+    margin-bottom: 20px;
+}
 
-    .button {
-      display: inline-block;
-      background: #fff;
-      color: #24221f;
-      padding: 15px 25px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
+.intro {
+    max-width: 520px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #eee5fa;
+}
 
-    section { padding: 75px 7%; }
+.decor {
+    font-size: 30px;
+    margin: 30px 0;
+    letter-spacing: 12px;
+}
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
+.gift {
+    font-size: 110px;
+    margin: 15px 0 25px;
+    animation: floating 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #e8b8d5);
+}
 
-    .section-heading h2 {
-      font-family: Georgia, serif;
-      font-size: 38px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
+@keyframes floating {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+}
 
-    .section-heading p {
-      color: #777;
-      font-size: 14px;
-    }
+button {
+    background: linear-gradient(135deg, #ffe9b2, #e8b8d5);
+    color: #352344;
+    border: 0;
+    padding: 17px 30px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #e8b8d555;
+    transition: .3s;
+}
 
-    .filters {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 25px;
-    }
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #ffe9b2aa;
+}
 
-    .filter {
-      background: transparent;
-      border: 1px solid #d8d1c7;
-      padding: 10px 17px;
-      cursor: pointer;
-    }
+.card {
+    display: none;
+    margin: 40px auto 0;
+    padding: 35px 27px;
+    max-width: 570px;
+    background: linear-gradient(145deg, #fff8f0, #f8e8ed);
+    color: #50364e;
+    border-radius: 25px;
+    box-shadow: 0 15px 60px #0006;
+    animation: appear 1s ease;
+}
 
-    .filter.active {
-      background: #292722;
-      color: white;
-    }
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-    .search {
-      display: block;
-      width: min(100%, 360px);
-      margin: 0 auto 35px;
-      padding: 13px;
-      border: 1px solid #ded8ce;
-      background: white;
-    }
+.card h2 {
+    color: #a45e82;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
+.card p {
+    line-height: 1.9;
+    font-size: 17px;
+    margin-bottom: 17px;
+}
 
-    .product { background: white; padding-bottom: 20px; }
+.flowers {
+    font-size: 32px;
+    margin: 20px 0;
+}
 
-    .product img {
-      width: 100%;
-      height: 330px;
-      object-fit: cover;
-      display: block;
-    }
+.signature {
+    color: #a45e82;
+    font-style: italic;
+    text-align: right;
+    margin-top: 25px;
+}
 
-    .product-info { padding: 18px 17px 0; }
-    .product-info h3 {
-      font-family: Georgia, serif;
-      font-size: 20px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
+.final {
+    margin-top: 30px;
+    color: #ffe5ad;
+    font-size: 23px;
+    line-height: 1.6;
+}
 
-    .product-info p {
-      color: #777;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    .price { font-weight: bold; margin-bottom: 15px; }
-
-    .add {
-      width: 100%;
-      padding: 12px;
-      background: #292722;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    .about {
-      background: #eee8df;
-      text-align: center;
-    }
-
-    .about p {
-      max-width: 650px;
-      margin: 18px auto 0;
-      line-height: 1.9;
-      color: #625e57;
-    }
-
-    footer {
-      background: #24221f;
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    footer p { margin-top: 12px; color: #ccc; font-size: 12px; }
-
-    .notice {
-      font-size: 11px;
-      color: #777;
-      text-align: center;
-      padding: 20px;
-    }
-
-    @media (max-width: 750px) {
-      header { padding: 17px 5%; flex-wrap: wrap; gap: 15px; }
-      nav { order: 3; width: 100%; justify-content: center; gap: 17px; }
-      .logo { font-size: 25px; }
-      .hero { min-height: 440px; padding: 55px 7%; }
-      section { padding: 55px 5%; }
-      .products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .product img { height: 230px; }
-      .product-info { padding: 13px 10px 0; }
-      .product-info h3 { font-size: 17px; }
-    }
-
-    @media (max-width: 420px) {
-      .products { grid-template-columns: 1fr; }
-      .product img { height: 350px; }
-    }
-  </style>
+footer {
+    margin-top: 45px;
+    color: #d7c6e5;
+    font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">ANISSA</div>
-    <nav>
-      <a href="#inicio">INICIO</a>
-      <a href="#coleccion">COLECCIÓN</a>
-      <a href="#nosotros">NOSOTROS</a>
-    </nav>
-    <button class="cart-button" onclick="showCart()">
-      Bolsa (<span id="cart-count">0</span>)
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <div class="moon">🌙</div>
+
+    <p class="small-title">Una noche mágica de Reyes</p>
+
+    <h1>Martina</h1>
+
+    <p class="intro">
+        Hay regalos que vienen envueltos en papel...
+        y otros que vienen directamente del corazón.
+    </p>
+
+    <div class="decor">✧ ♡ ✧</div>
+
+    <div class="gift">🎁</div>
+
+    <p class="intro">
+        He preparado una pequeña sorpresa
+        solo para ti.
+    </p>
+
+    <br>
+
+    <button onclick="abrirCarta()">
+        DESCUBRIR MI SORPRESA 💖
     </button>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <div class="eyebrow">Nueva colección</div>
-        <h1>Tu estilo.<br>Tu esencia.</h1>
-        <p>Descubre una selección de moda pensada para expresar tu personalidad cada día.</p>
-        <a class="button" href="#coleccion">DESCUBRIR COLECCIÓN</a>
-      </div>
-    </section>
+    <div class="card" id="carta">
 
-    <section id="coleccion">
-      <div class="section-heading">
-        <h2>Nuestra colección</h2>
-        <p>Encuentra tu próximo estilo favorito.</p>
-      </div>
+        <div class="flowers">🌷 🌸 🌷</div>
 
-      <input
-        class="search"
-        id="search"
-        type="search"
-        placeholder="Buscar prendas..."
-        oninput="renderProducts()"
-      >
+        <h2>Para mi querida Martina</h2>
 
-      <div class="filters">
-        <button class="filter active" onclick="setCategory('Todo',this)">Todo</button>
-        <button class="filter" onclick="setCategory('Ropa',this)">Ropa</button>
-        <button class="filter" onclick="setCategory('Bolsos',this)">Bolsos</button>
-        <button class="filter" onclick="setCategory('Accesorios',this)">Accesorios</button>
-      </div>
+        <p>
+            ¡Felices Reyes, Martina!
+        </p>
 
-      <div class="products" id="products"></div>
-    </section>
+        <p>
+            Quería regalarte algo diferente,
+            algo que pudieras guardar como
+            un pequeño recuerdo de nuestra amistad.
+        </p>
 
-    <section class="about" id="nosotros">
-      <div class="section-heading">
-        <h2>El estilo eres tú</h2>
-      </div>
-      <p>
-        ANISSA es un concepto de tienda de moda donde la sencillez,
-        la elegancia y la personalidad se encuentran.
-        Descubre una forma de expresar quién eres a través de tu estilo.
-      </p>
-    </section>
-  </main>
+        <p>
+            Después de tantos años, hay algo
+            que quiero que sepas: los buenos
+            momentos, las risas y todos los
+            recuerdos compartidos tienen
+            un valor enorme.
+        </p>
 
-  <footer>
-    <div class="logo">ANISSA</div>
-    <p>Moda con personalidad.</p>
-    <p>Proyecto conceptual de diseño realizado por NEXO WEB.</p>
-  </footer>
+        <p>
+            Deseo que este nuevo año te traiga
+            muchísima felicidad, ilusión,
+            aventuras y sueños cumplidos.
+        </p>
 
-  <div class="notice">
-    Web de demostración. Productos, imágenes y textos ilustrativos.
-    No es una página oficial ni está autorizada por el negocio.
-  </div>
+        <p>
+            Que nunca te falten motivos para
+            sonreír y personas con las que
+            compartir los momentos bonitos.
+        </p>
 
-  <script>
-    const products = [
-      {
-        name: "Look urbano",
-        category: "Ropa",
-        price: 39.90,
-        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700"
-      },
-      {
-        name: "Estilo natural",
-        category: "Ropa",
-        price: 45.90,
-        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
-      },
-      {
-        name: "Bolso clásico",
-        category: "Bolsos",
-        price: 32.90,
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
-      },
-      {
-        name: "Complemento elegante",
-        category: "Accesorios",
-        price: 19.90,
-        image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
-      },
-      {
-        name: "Moda casual",
-        category: "Ropa",
-        price: 35.90,
-        image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"
-      },
-      {
-        name: "Bolso de temporada",
-        category: "Bolsos",
-        price: 29.90,
-        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700"
-      }
-    ];
+        <div class="flowers">💗 ✨ 💗</div>
 
-    let category = "Todo";
-    let cart = [];
+        <p class="signature">
+            Con mucho cariño,<br>
+            <div alvaro=""></div>
+        </p>
 
-    function renderProducts() {
-      const search = document.getElementById("search").value.toLowerCase();
+        <h2 style="margin-top:30px">
+            ¡Feliz Día de Reyes! 👑
+        </h2>
 
-      const filtered = products.filter(product => {
-        const matchesCategory =
-          category === "Todo" || product.category === category;
-        const matchesSearch =
-          product.name.toLowerCase().includes(search);
+    </div>
 
-        return matchesCategory && matchesSearch;
-      });
+    <div class="final">
+        ✨ Las mejores amistades son regalos de la vida. ✨
+    </div>
 
-      document.getElementById("products").innerHTML =
-        filtered.map(product => {
-          const index = products.indexOf(product);
+    <footer>
+        Una sorpresa creada especialmente para Martina.
+    </footer>
 
-          return `
-            <article class="product">
-              <img src="${product.image}" alt="${product.name}" loading="lazy">
-              <div class="product-info">
-                <h3>${product.name}</h3>
-                <p>${product.category}</p>
-                <div class="price">${product.price.toFixed(2)} €</div>
-                <button class="add" onclick="addToCart(${index})">
-                  AÑADIR A LA BOLSA
-                </button>
-              </div>
-            </article>
-          `;
-        }).join("");
+</div>
 
-      if (filtered.length === 0) {
-        document.getElementById("products").innerHTML =
-          "<p>No encontramos productos.</p>";
-      }
-    }
+<script>
+const stars = document.getElementById("stars");
 
-    function setCategory(value, button) {
-      category = value;
-      document.querySelectorAll(".filter").forEach(item =>
-        item.classList.remove("active")
-      );
-      button.classList.add("active");
-      renderProducts();
-    }
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "·";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 13) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
 
-    function addToCart(index) {
-      cart.push(products[index]);
-      document.getElementById("cart-count").textContent = cart.length;
-    }
+function abrirCarta() {
+    const carta = document.getElementById("carta");
+    carta.style.display = "block";
 
-    function showCart() {
-      if (cart.length === 0) {
-        alert("Tu bolsa está vacía.");
-        return;
-      }
+    carta.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
 
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
-      const names = cart.map(item => item.name).join("\n");
-
-      alert(
-        "TU BOLSA\n\n" + names +
-        "\n\nTotal de demostración: " + total.toFixed(2) + " €"
-      );
-    }
-
-    renderProducts();
-  </script>
 </body>
 </html>
